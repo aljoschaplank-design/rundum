@@ -1,0 +1,18 @@
+/* Ersatz für Browser ohne color-mix (iOS vor 16.2) */
+@supports not (color:color-mix(in srgb,red 50%,blue)){
+#fortschritt.viele i.jetzt{background:var(--tinte)}
+select{border:1.5px solid var(--schrift)}
+.lang{border:1.5px solid var(--schrift)}
+.modi{border-top:1.5px solid var(--schrift)}
+.modi button:nth-child(odd){border-right:1.5px solid var(--schrift)}
+.modi button:nth-child(-n+2){border-bottom:1.5px solid var(--schrift)}
+.antworten button{border:1.5px solid var(--schrift)}
+.liste button{border:1.5px solid var(--schrift)}
+dialog::backdrop{background:var(--tafel)}
+.reiter button{background:var(--tafel)}
+.mini{box-shadow:0 0 0 1px var(--schrift)}
+.lernflagge{box-shadow:0 0 0 1.5px var(--schrift)}
+@media(orientation:landscape) and (min-width:640px){#ktafel .modi button{border-right:1.5px solid var(--schrift)}}
+#ktafel .fuss{border-top:1.5px solid var(--schrift)}
+@media(orientation:portrait) and (max-width:560px){#ktafel .modi button{border-right:1.5px solid var(--schrift);border-bottom:1.5px solid var(--schrift)}}
+}

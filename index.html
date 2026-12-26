@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Rundum</title>
+<meta name="description" content="Lernspiel für Geografie und Kunst: Länder, Hauptstädte, Flaggen und Regionen auf dem Globus, dazu 19 Kunstepochen von Ägypten bis zum Surrealismus.">
+<meta property="og:title" content="Rundum">
+<meta property="og:description" content="Lernspiel für Geografie und Kunst: Länder, Hauptstädte, Flaggen und Regionen auf dem Globus, dazu 19 Kunstepochen von Ägypten bis zum Surrealismus.">
+<link rel="icon" href="rundum-48.png?v=3" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="rundum-180.png?v=3">
+<link rel="manifest" href="manifest.webmanifest?v=3">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#FFB000">
+<link rel="stylesheet" href="schriften.css?v=3">
+<link rel="stylesheet" href="zeichen.css?v=3">
+<link rel="stylesheet" href="stil.css?v=3">
+<link rel="stylesheet" href="kunst.css?v=3">
+<link rel="stylesheet" href="alt.css?v=3">
+<script src="start.js?v=3"></script>
+</head>
+<body data-schirm="start">
+
+<canvas id="globus" aria-label="Globus. Ziehen dreht ihn, zwei Finger oder das Mausrad vergrößern." tabindex="0"></canvas>
+
+<header id="leiste">
+  <span id="marke">Rundum</span>
+  <nav class="bereiche" aria-label="Bereich"><button data-bereich="geo" aria-current="true"><span>Geografie</span></button><button data-bereich="kunst"><span>Kunst</span></button></nav>
+  <button id="hoch" aria-label="Zurück zum Kontinent"><svg viewBox="0 0 24 24"><path d="M14.5 5l-7 7 7 7"/></svg><span></span></button>
+  <button id="zurueck" class="rund" aria-label="Runde beenden" title="Runde beenden"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+  <div id="fortschritt" role="progressbar" aria-label="Fortschritt"></div>
+  <span id="zaehler"></span>
+  <button id="ton" class="rund" aria-label="Ton" title="Ton"><svg viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 19V5L7.5 9.5z"/><path class="an" d="M15.5 9a4.5 4.5 0 010 6M18 6.5a8 8 0 010 11"/><path class="aus" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button>
+  <button id="info" class="rund" aria-label="Über Rundum" title="Über Rundum"><svg viewBox="0 0 24 24"><path d="M12 11v7M12 6.2v.1"/></svg></button>
+</header>
+
+<section id="kopf">
+  <div id="fahne" hidden><img alt="Gesuchte Flagge"></div>
+  <h1 id="titel"></h1>
+  <div id="stand"><img id="wimpel" alt="" hidden><span id="zeichen" hidden></span><p id="unter" aria-live="polite"></p></div>
+  <form id="tippen" autocomplete="off"><input id="eingabe" type="text" aria-label="Land eintippen" placeholder="Land eintippen" autocapitalize="words" autocorrect="off" spellcheck="false" enterkeyhint="done"></form>
+</section>
+
+<nav id="tueren" aria-label="In ein Land hineinzoomen"></nav>
+
+<nav id="zoom" aria-label="Karte">
+  <button class="rund" data-z="rein" aria-label="Näher heran" title="Näher heran"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
+  <button class="rund" data-z="raus" aria-label="Weiter weg" title="Weiter weg"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button>
+  <button class="rund" data-z="alles" aria-label="Alles zeigen" title="Alles zeigen"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button>
+</nav>
+
+<main id="tafel"></main>
+
+<section id="kunst" aria-label="Kunst" hidden>
+  <header class="kleiste"><nav class="bereiche" aria-label="Bereich"><button data-bereich="geo"><span>Geografie</span></button><button data-bereich="kunst" aria-current="true"><span>Kunst</span></button></nav><button id="kzurueck" class="rund" aria-label="Zurück zum Zeitstrahl" title="Zurück zum Zeitstrahl"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></svg></button><div id="kfort"></div><span id="kzahl"></span><button id="kton" class="rund" aria-label="Ton" title="Ton"><svg viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 19V5L7.5 9.5z"/><path class="an" d="M15.5 9a4.5 4.5 0 010 6M18 6.5a8 8 0 010 11"/><path class="aus" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button><button id="kinfo" class="rund" aria-label="Über Rundum" title="Über Rundum"><svg viewBox="0 0 24 24"><path d="M12 11v7M12 6.2v.1"/></svg></button></header>
+  <div class="kkopf"><h1 id="ktitel"></h1><p id="kunter" aria-live="polite"></p></div>
+  <div id="kbuehne"></div>
+  <div id="ktafel"></div>
+</section>
+
+<dialog id="ueber" aria-labelledby="ueberTitel">
+  <h2 id="ueberTitel">Über Rundum</h2>
+  <p>Geübt werden 197 Länder: die 193 Mitglieder der Vereinten Nationen, dazu der Vatikan, Palästina, der Kosovo und Taiwan. Andere Gebiete wie Grönland oder die Westsahara sind auf der Karte, werden aber nicht abgefragt.</p>
+  <p>Beim Lernen siehst du immer fünf neue auf einmal und wirst gleich danach gefragt. Was du verwechselst, kommt wieder. Mit den anderen Spielweisen testest du dich.</p>
+  <p>Etwas sitzt, wenn du es zweimal auf Anhieb gewusst hast. Dann bekommt das Land auf dem Globus seine volle Farbe. Was wackelt, ist gestreift und kommt öfter dran. Jedes Thema hat seinen eigenen Stand.</p>
+  <p>Bei Israel und Palästina ist der Regierungssitz gefragt. Für Afghanistan steht die Flagge, die auch die Vereinten Nationen zeigen.</p>
+  <p>In elf Länder kannst du hineinzoomen: Deutschland, Österreich, Schweiz, USA, Kanada, Mexiko, China, Japan, Indien, Südkorea und Australien. In China zählen 22 Provinzen, 5 autonome Gebiete, 4 regierungsunmittelbare Städte und 2 Sonderverwaltungszonen; Taiwan übst du als eigenes Land bei Asien. Heißt eine Hauptstadt wie ihr Gebiet, wird sie nicht abgefragt. Chandigarh fehlt ebenfalls, weil sich Haryana und Punjab die Stadt teilen.</p>
+  <p>Bei „Wörtlich“ steht, was die einzelnen Schriftzeichen bedeuten. Der Name selbst hat oft eine eigene Geschichte.</p>
+  <p>Kunst: Die Bilder sind eigene, vereinfachte Zeichnungen. Zu jedem Werk führt ein Link zu echten Fotos. Jahreszahlen aus der Antike sind oft ungefähr.</p>
+  <p>Einwohner: Vereinte Nationen, World Population Prospects 2024, Berechnung für Mitte 2026, gerundet. Überseegebiete zählen nicht mit, deshalb steht Frankreich dort etwas niedriger als in der eigenen Statistik.</p>
+  <p>Karten und Städte: Natural Earth, bearbeitet. Flaggen: country-flags von Hampus Joakim Borgos, nach Wikimedia Commons. <span id="ort"></span></p>
+  <p>Diese Fassung gleicht deinen Lernstand nicht von selbst ab. Sichere ihn als Datei und lade sie auf dem anderen Gerät. Bei jedem Eintrag zählt dann der neuere Stand.</p>
+  <div class="knoepfe"><button id="sichern">Lernstand sichern</button><button id="laden">Lernstand laden</button></div>
+  <input id="ladedatei" type="file" accept=".json,application/json" hidden>
+  <p id="umzug" role="status" style="margin-top:10px;min-height:1.4em"></p>
+  <div class="knoepfe"><button id="schliessen" class="voll">Zurück zum Globus</button><button id="loeschen">Lernstand löschen</button></div>
+</dialog>
+
+<p id="lade" role="status">Die Karte wird gezeichnet …</p>
+
+<script src="d3-array.min.js?v=3"></script>
+<script src="d3-geo.min.js?v=3"></script>
+<script src="topojson-client.min.js?v=3"></script>
+<script src="farben.js?v=3"></script>
+<script src="schrift.js?v=3"></script>
+<script src="speicher.js?v=3"></script>
+<script src="ton.js?v=3"></script>
+<script src="globus.js?v=3"></script>
+<script src="spiel.js?v=3"></script>
+<script src="kunst-stift.js?v=3"></script>
+<script src="kunst-bilder.js?v=3"></script>
+<script src="kunst-bilder-2.js?v=3"></script>
+<script src="kunst-daten.js?v=3"></script>
+<script src="kunst-texte.js?v=3"></script>
+<script src="epoche-rom.js?v=3"></script>
+<script src="epoche-romanik.js?v=3"></script>
+<script src="epoche-gotik.js?v=3"></script>
+<script src="epoche-renaissance.js?v=3"></script>
+<script src="epoche-barock.js?v=3"></script>
+<script src="epoche-rokoko.js?v=3"></script>
+<script src="epoche-klassizismus.js?v=3"></script>
+<script src="epoche-realismus.js?v=3"></script>
+<script src="epoche-impressionismus.js?v=3"></script>
+<script src="epoche-post.js?v=3"></script>
+<script src="epoche-jugendstil.js?v=3"></script>
+<script src="epoche-expressionismus.js?v=3"></script>
+<script src="epoche-kubismus.js?v=3"></script>
+<script src="epoche-dada.js?v=3"></script>
+<script src="epoche-sachlich.js?v=3"></script>
+<script src="epoche-surreal.js?v=3"></script>
+<script src="kunst-mehr.js?v=3"></script>
+<script src="kunst.js?v=3"></script>
+<script src="github.js?v=3"></script>
+</body>
+</html>

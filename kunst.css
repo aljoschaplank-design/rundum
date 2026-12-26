@@ -1,0 +1,152 @@
+/* Umschalter zwischen den Bereichen */
+.bereiche{display:flex;gap:4px;margin:0 auto 0 -8px;pointer-events:auto}
+.bereiche button{height:44px;padding:0 8px;border:0;background:none;font:820 19px/1 var(--breit);font-variation-settings:"wdth" 78,"wght" 760;white-space:nowrap;transition:font-variation-settings .35s cubic-bezier(.3,1.7,.45,1)}
+.bereiche button span{display:block;padding:5px 0 4px;border-bottom:4px solid transparent}
+.bereiche button[aria-current=true]{font-variation-settings:"wdth" 100,"wght" 850}
+.bereiche button[aria-current=true] span{border-color:currentColor}
+#marke{display:none}
+@media(min-width:900px){body[data-schirm=start]:not([data-tief]) #marke{display:block;margin:0 28px 0 0}}
+body:not([data-schirm=start]) #leiste .bereiche,body[data-tief] #leiste .bereiche{display:none}
+body[data-bereich=kunst]>:is(#leiste,#kopf,#tafel,#tueren,#zoom,#lade){display:none!important}
+
+#kunst{position:fixed;inset:0;z-index:5;display:flex;flex-direction:column;background:var(--grund);color:var(--tinte);transition:background-color .5s}
+.kleiste{flex:none;display:flex;align-items:center;gap:6px;height:56px;padding:0 calc(var(--rand) - 10px) 0 var(--rand)}
+.kleiste #kzurueck{margin-left:-10px}
+#kunst[data-schirm=start] #kzurueck,#kunst:not([data-schirm=start]) .bereiche,#kunst:not([data-schirm=start]) #kinfo{display:none}
+#kunst:not([data-schirm=start]) #kton{margin-left:auto}
+#kfort{display:flex;flex:0 1 760px;gap:3px;height:12px}#kfort:empty{display:none}
+#kfort i{flex:1;border-radius:2px;background:color-mix(in srgb,var(--tinte) 24%,transparent)}
+#kfort i.jetzt{background:none;box-shadow:inset 0 0 0 2px var(--tinte)}#kfort i.gut{background:var(--tinte)}
+#kfort i.halb{background:repeating-linear-gradient(135deg,var(--tinte) 0 2.5px,transparent 2.5px 5px);box-shadow:inset 0 0 0 1.5px var(--tinte)}#kfort i.weg{background:none;box-shadow:inset 0 0 0 1.5px var(--tinte);opacity:.55}
+#kzahl{flex:none;white-space:nowrap;font-weight:600;font-variant-numeric:tabular-nums}
+#kton.stumm .an,#kton:not(.stumm) .aus{display:none}
+.kkopf{flex:none;padding:6px var(--rand) 0}
+#ktitel{margin:0;font-family:var(--breit);font-weight:820;line-height:.86;white-space:pre}
+#ktitel span{display:block;width:max-content;transition:font-variation-settings .5s cubic-bezier(.3,1.7,.45,1)}
+#kunter{margin:.6em 0 0;font-size:17px;font-weight:600;line-height:1.35;text-wrap:balance}#kunter:empty{display:none}
+
+/* Bühne */
+#kbuehne{position:relative;flex:1 1 0;min-height:0;margin-top:10px}
+.werk{display:block;max-width:100%;max-height:100%;overflow:visible}
+#kbuehne.zeitband{display:flex;overflow-anchor:none;align-items:stretch;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x proximity;scrollbar-width:none;padding-inline:calc(50% - 90px);background:linear-gradient(var(--boden),var(--boden)) bottom/100% 104px no-repeat;transition:background-color .5s;outline-offset:-6px}
+#kbuehne::-webkit-scrollbar{display:none}
+.stueck{position:relative;flex:none;display:grid;grid-template-rows:minmax(0,1fr) auto auto;justify-items:center;min-width:190px;padding:6px 26px 10px;border:0;background:repeating-linear-gradient(90deg,var(--tinte) 0 1.6px,transparent 1.6px 12px) 0 calc(100% - 74px)/100% 8px no-repeat;scroll-snap-align:center;text-align:center}
+.stueck{height:100%;box-sizing:border-box}.stueck .werk{height:100%;min-height:0;width:auto;max-width:none;transform-origin:50% 100%;transition:transform .35s cubic-bezier(.3,1.6,.45,1)}
+@media(hover:hover){.stueck:hover .werk{transform:scale(1.05)}}
+.stueck .marke{position:absolute;left:50%;bottom:69px;width:18px;height:18px;margin-left:-9px;border-radius:50%;background:var(--grund);box-shadow:0 0 0 2.5px var(--tinte)}
+.stueck .marke.gut{background:var(--akzent)}.stueck .marke.halb{background:repeating-linear-gradient(135deg,var(--akzent) 0 3px,var(--schrift) 3px 6px)}
+.stueck b{margin-top:42px;font-size:16px;line-height:1.2}.stueck small{font-size:14.5px;font-weight:600;line-height:1.25}
+#kbuehne.sockel{display:grid;place-items:end center;padding:4px var(--rand) 22px;background:linear-gradient(var(--boden),var(--boden)) bottom/100% 64px no-repeat}
+#kbuehne.sockel .werk{height:100%;width:auto;min-height:0;object-fit:contain;animation:auftritt .45s cubic-bezier(.3,1.4,.5,1)}
+@keyframes auftritt{from{transform:translateY(18px) scale(.94)}}
+#kbuehne.wahlbild{display:grid;grid-template:repeat(2,minmax(0,1fr))/repeat(2,minmax(0,1fr));gap:10px;padding:2px var(--rand) 14px}
+.wahlbild button,.reihe button{display:grid;grid-template-rows:minmax(0,1fr) auto;place-items:end center;gap:6px;padding:12px 10px 8px;border:0;border-radius:6px;background:var(--boden);overflow:hidden;transition:background-color .2s,opacity .2s}
+.wahlbild .werk,.reihe .werk{width:100%;height:100%;min-height:0}
+.wahlbild small,.reihe small{font-size:14px;font-weight:600;line-height:1.2;text-align:center}
+.wahlbild button.nein{opacity:.35}.wahlbild button.fort{opacity:.3}
+.wahlbild button.gut,.wahlbild button.liegt{background:var(--schrift);color:var(--tafel)}
+.wahlbild button.wackel{animation:schon .3s}
+@media(hover:hover){.wahlbild button:not(.nein,.gut,.liegt):hover,.reihe button:hover{box-shadow:inset 0 0 0 3px var(--tinte)}}
+#kbuehne.reihe{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:minmax(132px,1fr);gap:10px;overflow-y:auto;padding:2px var(--rand) 14px}
+.reihe button:first-child:nth-last-child(3){grid-column:span 2}.reihe button:only-child{grid-column:span 2}
+#kbuehne.blatt{overflow-y:auto;padding:4px var(--rand) 20px}.blatt>div{max-width:1100px}
+.blatt .vor{margin:0 0 18px;font-size:19px;font-weight:600;line-height:1.4;max-width:36em}
+.blatt h2{margin:0 0 8px;font:820 20px/1.1 var(--breit);font-variation-settings:"wdth" 92,"wght" 820}
+.blatt ul{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:12px 26px;margin:0 0 24px;padding:0;list-style:none}.blatt li{line-height:1.4}.blatt li b{display:block;font-size:17px}
+.phasen div{margin-bottom:9px}.phasen i{display:block;height:14px;min-width:8px;margin-bottom:3px;background:var(--akzent)}.phasen span{font-weight:500}
+
+/* Tafel */
+#ktafel{flex:none;position:relative;background:var(--tafel);color:var(--schrift)}
+#ktafel>*{padding-inline:var(--rand)}
+#ktafel>.reiter{display:flex;gap:4px;margin-top:-34px;position:absolute;left:0;right:0;padding-inline:0}
+#kunst[data-schirm=start] #kbuehne{margin-bottom:34px}#kunst[data-schirm=start] #ktafel::before{content:"";position:absolute;inset:-34px 0 auto;height:34px;background:var(--boden)}
+#ktafel>.reiter button{height:34px}
+#ktafel .wahl{padding-block:12px}#ktafel .wahl .knopf{flex:1;min-height:44px;padding-inline:8px}
+#ktafel .knopf{display:inline-grid;place-items:center;color:inherit;text-decoration:none}#ktafel .voll{color:var(--tafel)}
+#ktafel .knopf:disabled{opacity:.35}
+.antworten small{display:block;margin-top:3px;font-size:13.5px;font-weight:500;opacity:.85}
+.karte{padding-block:14px 8px}
+.fakten{margin:0 0 8px}.fakten div{display:grid;grid-template-columns:3.2em minmax(0,1fr);gap:8px;line-height:1.38}.fakten dt{opacity:.8}.fakten dd{margin:0;font-weight:600}
+.merk{margin:0;line-height:1.4;text-wrap:pretty}
+
+/* Querformat: Tafel als Leiste über die ganze Breite */
+@media(orientation:landscape) and (min-width:640px){
+  #ktafel>.reiter{right:auto;width:min(440px,60%)}
+  #kunst[data-schirm=start] #ktafel{display:grid;grid-template-columns:minmax(420px,1.1fr) minmax(210px,.7fr) minmax(0,2fr);align-items:stretch}
+  #ktafel .wahl{align-content:center}
+  #ktafel .lernstart{display:grid;align-content:center;justify-content:start;gap:4px}#ktafel .lernstart small{text-align:left}
+  #ktafel .modi{grid-template-columns:repeat(4,1fr);border:0}#ktafel .modi button{border-bottom:0;border-right:1.5px solid color-mix(in srgb,var(--schrift) 26%,transparent);padding-inline:16px;min-height:84px}
+  #ktafel .antworten{grid-template-columns:repeat(4,minmax(0,1fr))}
+  #kbuehne.wahlbild{grid-template:minmax(0,1fr)/repeat(4,minmax(0,1fr))}
+  #kbuehne.reihe{grid-template-columns:repeat(auto-fit,minmax(170px,1fr));grid-auto-rows:minmax(150px,1fr)}.reihe button:first-child:nth-last-child(3),.reihe button:only-child{grid-column:auto}
+  .stueck{min-width:230px;padding-inline:36px}#kunter{font-size:19px}
+  #ktafel .karte{display:grid;grid-template-columns:1fr 1.2fr;gap:28px;padding-block:18px 10px}
+}
+@media(max-height:690px) and (orientation:portrait){#ktafel .merk{font-size:15px}.fakten{font-size:15px}}
+@media(max-height:520px){
+  .kleiste{height:44px}.kkopf{padding-top:0}#kunter{font-size:14px;margin-top:.3em}#kunst[data-schirm=start] #kunter{display:none}
+  #ktafel .modi button{min-height:50px}#ktafel .wahl{padding-block:4px}#ktafel .wahl .lang{display:none}
+  #kunst[data-schirm=start] #ktafel{grid-template-columns:196px 150px minmax(0,1fr)}#ktafel .lernstart small{display:none}#ktafel .modi button{padding-inline:10px}#ktafel .modi b{font-size:15px;font-variation-settings:"wdth" 74,"wght" 800}
+  .stueck b{margin-top:30px}.stueck small{display:none}.stueck{background-position:0 calc(100% - 38px)}.stueck .marke{bottom:33px}#kbuehne.zeitband{background-size:100% 58px}
+  .karte{font-size:14.5px;padding-block:8px 4px!important}
+  #ktafel .knoepfe{padding-block:2px 8px}
+}
+
+/* Gemälde hängen, Skulpturen stehen */
+.zeitband .gemaelde{height:calc(100% - 22px);align-self:start;filter:drop-shadow(0 5px 0 rgba(0,0,0,.28))}
+#kbuehne.sockel .gemaelde{height:calc(100% - 26px);align-self:start;filter:drop-shadow(0 6px 0 rgba(0,0,0,.28))}
+.luecke{flex:none;display:grid;place-items:end center;width:70px;padding-bottom:58px}.luecke:has(i){width:210px}.luecke i{font:820 17px/1.15 var(--breit);font-variation-settings:"wdth" 80,"wght" 760;text-align:center}
+#ktafel>.reiter{overflow-x:auto;scrollbar-width:none}#ktafel>.reiter button{flex:1 0 auto;padding-inline:14px}
+
+/* Ein Werk lesen: oben oder links das Bild, daneben der Text */
+#kunst[data-schirm=werk] #kbuehne{flex:0 0 33vh;flex-basis:33dvh}
+#kunst[data-schirm=werk] #ktafel{flex:1 1 0;min-height:0;overflow-y:auto;overscroll-behavior:contain;scroll-padding:20px 0 90px}
+.lese{padding-block:16px 10px;line-height:1.5}.lese>*{max-width:62ch}
+.lese .fakten{font-size:15.5px;margin-bottom:14px}.lese .merk{font-size:18.5px;font-weight:600;line-height:1.38;margin-bottom:4px}
+.lese h2{margin:22px 0 6px;font:820 19px/1.12 var(--breit);font-variation-settings:"wdth" 92,"wght" 800}
+.lese p{margin:0;font-size:16.5px;text-wrap:pretty;hyphens:auto}.lese .foto{margin-top:22px}.lese .foto .knopf{padding-inline:20px}
+.lese ol{margin:0;padding:0;list-style:none}.lese ol button{display:grid;grid-template-columns:28px minmax(0,1fr);gap:12px;width:100%;padding:8px 0;border:0;background:none;color:inherit;font:inherit;font-size:16px;line-height:1.42;text-align:left}
+.lese ol i{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;box-shadow:inset 0 0 0 2px var(--schrift);font:700 14px/1 inherit;font-style:normal;transition:background-color .2s}
+.lese ol .an i{background:var(--schrift);color:var(--tafel)}
+#ktafel .fuss{position:sticky;bottom:0;padding-block:10px 12px;padding-bottom:max(12px,env(safe-area-inset-bottom));background:var(--tafel);border-top:1.5px solid color-mix(in srgb,var(--schrift) 22%,transparent)}
+.punkte g{cursor:pointer}.punkte .k{fill:var(--tafel);stroke:var(--schrift);stroke-width:2;transition:r .25s cubic-bezier(.3,1.8,.5,1)}.punkte text{fill:var(--schrift);font:700 13px/1 "Instrument Sans Variable","Instrument Sans",sans-serif;text-anchor:middle}
+.punkte .an .k{r:17px;fill:var(--schrift);stroke:var(--tafel);stroke-width:3}.punkte .an text{fill:var(--tafel)}
+.antworten.lang4 button{font-size:16px;line-height:1.25}
+#ktafel .modi button:last-child:nth-child(odd){grid-column:1/-1}
+
+/* Über die Epoche */
+.blatt h2{margin-top:30px}.blatt h3{margin:0 0 3px;font-size:17px;font-weight:700}.blatt section p{margin:0;line-height:1.5}
+.blatt .spalten{columns:2 340px;column-gap:34px}.blatt section{break-inside:avoid;margin-bottom:16px;max-width:62ch}
+.blatt li span{display:block;font-size:14.5px;font-weight:600;opacity:.85}.phasen p{margin:1px 0 6px;line-height:1.42;max-width:62ch}.phasen span{margin-left:4px}
+@media(orientation:landscape) and (min-width:640px){
+  #ktafel .modi{grid-template-columns:repeat(5,1fr)}#ktafel .modi button:last-child:nth-child(odd){grid-column:auto;border-right:0}#ktafel .modi button{padding-inline:12px}
+  #ktafel>.reiter{width:min(480px,64%)}
+  #kunst[data-schirm=werk]{display:grid;grid-template:auto auto minmax(0,1fr)/minmax(0,1.2fr) minmax(320px,.8fr)}
+  #kunst[data-schirm=werk] #kbuehne{grid-area:3/1/4/2}#kunst[data-schirm=werk] #ktafel{grid-area:1/2/4/3;display:block;max-height:none;align-self:stretch}
+  #ktafel>.lese,#ktafel>.fuss{padding-inline:clamp(18px,2.4vw,36px)}.lese{padding-top:24px}
+}
+@media(orientation:landscape) and (min-width:640px){
+  #kunst[data-schirm=start] #ktafel{grid-template-columns:auto minmax(196px,.5fr) minmax(0,3fr)}#ktafel .wahl{gap:10px}
+  #ktafel .modi small{white-space:normal;text-wrap:balance}#ktafel .modi b{font-size:clamp(15px,1.5vw,20px)}#ktafel .modi button:hover b{font-variation-settings:"wdth" 96,"wght" 820}
+}
+@media(max-height:520px){#kunst[data-schirm=start] #ktafel{grid-template-columns:190px 120px minmax(0,1fr)}#ktafel .modi b{font-size:14px}#ktafel .modi button{padding-inline:7px}.lese{padding-top:14px}#ktafel .fuss{padding-block:6px}}
+@media(orientation:portrait) and (max-width:560px){
+  #ktafel .modi{grid-template-columns:repeat(6,1fr)}#ktafel .modi button{grid-column:span 2;border:0;border-right:1.5px solid color-mix(in srgb,var(--schrift) 26%,transparent);border-bottom:1.5px solid color-mix(in srgb,var(--schrift) 26%,transparent);padding-inline:12px;min-height:50px}
+  #ktafel .modi button:nth-child(n+4),#ktafel .modi button:last-child:nth-child(odd){grid-column:span 3;border-bottom:0}#ktafel .modi button:nth-child(3),#ktafel .modi button:last-child:nth-child(odd){border-right:0}#ktafel .modi button:nth-child(4),#ktafel .modi button:first-child{padding-left:var(--rand)}
+  #ktafel .modi b{font-size:18px;font-variation-settings:"wdth" 80,"wght" 800}#ktafel .modi small{display:none}
+}
+@media(orientation:portrait) and (max-height:690px){
+  .stueck{background-position:0 calc(100% - 58px)}.stueck .marke{bottom:53px}.stueck b{margin-top:32px}.stueck small{font-size:13.5px}#kbuehne.zeitband{background-size:100% 82px;margin-top:4px}#kunst[data-schirm=start] #kunter{margin-top:.2em}
+  #ktafel .wahl{padding-block:8px}#ktafel .modi button{min-height:44px}
+}
+
+/* Übersicht aller Werke einer Epoche */
+.blatt .alle{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(46%,150px),1fr));gap:18px 14px}
+.alle button{display:grid;grid-template-rows:104px auto auto;justify-items:start;align-content:start;gap:3px;padding:0;border:0;background:none;color:inherit;font:inherit;text-align:left}
+.alle .werk{width:100%;height:104px;margin-bottom:4px}.alle svg.werk{object-position:left}.alle b{font-size:15px;line-height:1.2;margin-top:5px}.alle small{font-size:13.5px;font-weight:600;opacity:.85}
+.alle button:focus-visible{outline-offset:4px}@media(hover:hover){.alle button:hover b{text-decoration:underline;text-underline-offset:3px}}
+#ktafel>.reiter{overscroll-behavior:contain}
+@media(orientation:landscape) and (min-width:640px){#ktafel>.reiter{width:min(860px,94%)}.blatt .alle{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}}
+#kunst.ohne .punkte{display:none}.lese .tipp{font-size:14.5px;opacity:.8;margin-bottom:4px}
+
+.schutz{margin:0 0 12px;max-width:62ch;line-height:1.5}.blatt li .frei{margin-top:4px}.frei a{color:inherit;text-underline-offset:3px;white-space:nowrap}

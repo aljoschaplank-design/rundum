@@ -1,0 +1,216 @@
+:root{color-scheme:light;--grund:#FFB000;--tinte:#3B0F2E;--tafel:#3B0F2E;--schrift:#FFE9BD;--gut:#C2184B;--rand:max(18px,min(3vw,44px));
+  --breit:"Anybody Variable","Arial Black",sans-serif;--text:"Instrument Sans Variable",system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{position:relative;z-index:0;isolation:isolate;margin:0;overflow:hidden;overscroll-behavior:none;background:var(--grund);color:var(--tinte);font:500 16px/1.4 var(--text);transition:background-color .45s;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:3px solid currentColor;outline-offset:2px}
+[hidden]{display:none!important}
+#globus{z-index:-1;position:fixed;inset:0;width:100%;height:100%;touch-action:none;cursor:grab;outline-offset:-6px}
+#globus:active{cursor:grabbing}
+body:not([data-schirm=start]):not([data-modus=benennen]) #globus{cursor:pointer}
+
+/* Leiste */
+#leiste{position:fixed;inset:0 0 auto;display:flex;align-items:center;gap:6px;height:56px;padding:0 calc(var(--rand) - 10px) 0 var(--rand);pointer-events:none}
+#leiste button{pointer-events:auto}
+#marke{font:850 21px/1 var(--breit);font-variation-settings:"wdth" 118,"wght" 850;margin-right:auto}
+.rund{flex:none;width:44px;height:44px;padding:10px;border:0;border-radius:50%;background:none;display:grid;place-items:center}
+.rund svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+@media(hover:hover){.rund:hover{background:color-mix(in srgb,currentColor 16%,transparent)}}
+#ton .aus,#ton.stumm .an{display:none}#ton.stumm .aus{display:inline}
+#zurueck,#fortschritt,#zaehler{display:none}
+body:not([data-schirm=start]) :is(#marke,#info){display:none}
+body:not([data-schirm=start]) #zurueck{display:grid;margin-left:-10px}
+body[data-schirm=spiel] :is(#fortschritt){display:flex}
+body[data-schirm=spiel] #zaehler{display:block}
+body:is([data-schirm=schau],[data-schirm=ende]) #ton{margin-left:auto}
+#fortschritt{flex:1;gap:3px;height:12px;max-width:760px}
+#fortschritt i{flex:1;border-radius:2px;background:color-mix(in srgb,var(--tinte) 24%,transparent)}
+#fortschritt i.jetzt{background:none;box-shadow:inset 0 0 0 2px var(--tinte)}
+#fortschritt i.gut{background:var(--tinte)}
+#fortschritt i.halb{background:repeating-linear-gradient(135deg,var(--tinte) 0 2.5px,transparent 2.5px 5px);box-shadow:inset 0 0 0 1.5px var(--tinte)}
+#fortschritt i.weg{background:none;box-shadow:inset 0 0 0 1.5px var(--tinte);opacity:.55}
+#fortschritt.viele{gap:0;border-radius:3px;overflow:hidden}#fortschritt.viele i{border-radius:0}
+#fortschritt.viele i.jetzt{background:color-mix(in srgb,var(--tinte) 60%,transparent);box-shadow:none}
+#zaehler{margin-left:6px;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+
+/* Gedehnter Name */
+#kopf{position:fixed;top:62px;left:var(--rand);right:var(--rand);pointer-events:none}
+#titel{margin:0;font-family:var(--breit);font-weight:820;line-height:.86;white-space:pre;letter-spacing:0;overflow:visible}
+#titel span{display:block;width:max-content;transition:font-variation-settings .5s cubic-bezier(.3,1.7,.45,1)}
+#unter{margin:.5em 0 0;font-size:17px;line-height:1.35;font-weight:600;max-width:34em;text-wrap:balance}
+#unter:empty{display:none}
+#tippen{display:none;margin-top:10px;pointer-events:auto;max-width:560px}
+body[data-schirm=spiel][data-modus=aufzaehlen] #tippen{display:block}
+#eingabe{width:100%;height:54px;padding:0 16px;border:0;border-radius:6px;background:var(--tafel);color:var(--schrift);font-size:20px;font-weight:600;-webkit-user-select:text;user-select:text}
+#eingabe::placeholder{color:var(--schrift);opacity:.62}
+#eingabe:focus{outline:3px solid var(--gut);outline-offset:0}
+#eingabe.schon{animation:schon .3s}@keyframes schon{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+
+/* Kartenknöpfe */
+#zoom{position:fixed;right:calc(var(--rand) - 8px);bottom:calc(var(--tafelhoehe,200px) + 10px);display:grid;gap:6px}
+body[data-schirm=start] #zoom{display:none}
+@media(pointer:coarse){#zoom [data-z=rein],#zoom [data-z=raus]{display:none}}
+#zoom .rund{background:var(--tafel);color:var(--schrift)}
+
+/* Tafel */
+#tafel{position:fixed;inset:auto 0 0;background:var(--tafel);color:var(--schrift);transition:background-color .45s}
+#tafel>*{padding-inline:var(--rand)}
+.kugeln{display:flex;justify-content:space-between;gap:2px;padding-block:12px 8px;max-width:620px}
+.kugeln button{flex:0 1 50px;padding:3px;border:0;border-radius:50%;background:none;aspect-ratio:1;box-shadow:0 0 0 0 var(--schrift);transition:box-shadow .2s}
+.kugeln button[aria-pressed=true]{box-shadow:0 0 0 2.5px var(--schrift)}
+.kugeln svg{display:block;width:100%;height:100%;border-radius:50%;overflow:hidden}
+.wahl{display:flex;gap:10px;align-items:center;padding-block:4px 10px}
+.wahl label{flex:1 1 0;position:relative}
+.wahl label::after{content:"";position:absolute;right:15px;top:50%;width:8px;height:8px;border:solid currentColor;border-width:0 2.4px 2.4px 0;transform:translateY(-70%) rotate(45deg);pointer-events:none}
+select{appearance:none;width:100%;height:44px;padding:0 34px 0 12px;border:1.5px solid color-mix(in srgb,var(--schrift) 45%,transparent);border-radius:6px;background:transparent;font-weight:600;text-overflow:ellipsis}
+option{color:#111;background:#fff}
+.lang{display:flex;flex:none;border:1.5px solid color-mix(in srgb,var(--schrift) 45%,transparent);border-radius:6px;overflow:hidden}
+.lang button{height:41px;padding:0 12px;border:0;background:none;font-weight:600;white-space:nowrap}
+.lang button[aria-pressed=true]{background:var(--schrift);color:var(--tafel)}
+.modi{display:grid;grid-template-columns:1fr 1fr;padding-inline:0!important;border-top:1.5px solid color-mix(in srgb,var(--schrift) 26%,transparent)}
+.modi button{display:grid;align-content:center;gap:3px;min-height:72px;padding:12px var(--rand);border:0;background:none;text-align:left}
+.modi button:nth-child(odd){border-right:1.5px solid color-mix(in srgb,var(--schrift) 26%,transparent)}
+.modi button:nth-child(-n+2){border-bottom:1.5px solid color-mix(in srgb,var(--schrift) 26%,transparent)}
+.modi b{font:820 20px/1 var(--breit);font-variation-settings:"wdth" 88,"wght" 820;transition:font-variation-settings .35s cubic-bezier(.3,1.7,.45,1)}
+.modi small{font-size:14px;line-height:1.25;opacity:.85}
+.modi button:active{background:var(--schrift);color:var(--tafel)}
+@media(hover:hover){.modi button:hover{background:var(--schrift);color:var(--tafel)}.modi button:hover b{font-variation-settings:"wdth" 125,"wght" 820}}
+.modi button:focus-visible{outline-offset:-5px}
+
+.zeile{display:flex;align-items:center;gap:14px;min-height:76px;padding-block:12px}
+.zeile p{flex:1;margin:0;font-weight:600;line-height:1.32;text-wrap:pretty}
+.zeile p span{font-weight:500;opacity:.88}
+.knopf,dialog button{min-height:46px;padding:0 16px;border:1.5px solid currentColor;border-radius:6px;background:none;font-weight:600;white-space:nowrap}
+.voll{background:var(--schrift)!important;color:var(--tafel);border-color:var(--schrift)!important}
+.antworten{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding-block:2px 16px}
+.antworten button{min-height:56px;padding:8px 12px;border:1.5px solid color-mix(in srgb,var(--schrift) 55%,transparent);border-radius:6px;background:none;font-size:17px;font-weight:600;line-height:1.15;hyphens:auto;overflow-wrap:break-word}
+.antworten button.gut{background:var(--schrift);color:var(--tafel)}
+.antworten button.nein{text-decoration:line-through;text-decoration-thickness:2px;opacity:.5}
+@media(hover:hover){.antworten button:not(.nein,.gut):hover{border-color:var(--schrift);background:color-mix(in srgb,var(--schrift) 14%,transparent)}}
+.liste{display:flex;flex-wrap:wrap;gap:8px;padding-block:2px 12px;max-height:min(27vh,190px);overflow:auto}
+.liste button{min-height:44px;padding:0 13px;border:1.5px solid color-mix(in srgb,var(--schrift) 50%,transparent);border-radius:6px;background:none;font-weight:600}
+@media(hover:hover){.liste button:hover{background:var(--schrift);color:var(--tafel)}}
+.knoepfe{display:flex;flex-wrap:wrap;gap:10px;padding-block:4px 18px}
+.knoepfe>*{flex:1 1 auto}
+.satz{margin:0;padding-block:16px 10px;font-weight:600}
+
+dialog{width:min(480px,calc(100% - 32px));padding:24px;border:0;border-radius:8px;background:var(--tafel);color:var(--schrift)}
+dialog::backdrop{background:color-mix(in srgb,var(--tafel) 55%,transparent)}
+dialog h2{margin:0 0 12px;font:820 26px/1 var(--breit);font-variation-settings:"wdth" 100,"wght" 820}
+dialog p{margin:0 0 12px}dialog .knoepfe{padding-block:8px 0}
+#lade{padding-inline:20px;box-sizing:border-box;position:fixed;inset:auto 0 38%;margin:0;text-align:center;font-weight:600;pointer-events:none}
+
+/* Breite Schirme: Tafel sitzt in der Ecke */
+@media(min-width:900px),(orientation:landscape) and (min-width:640px){
+  #tafel{right:auto;width:clamp(330px,38vw,480px);border-radius:0 10px 0 0}
+  body[data-schirm=spiel] #tafel,body[data-schirm=schau] #tafel{width:clamp(330px,46vw,560px)}
+  #zoom{bottom:16px}
+  #ton{margin-left:auto}
+  body[data-schirm=start] #ton{margin-left:0}
+  #unter{font-size:20px}
+  .kugeln{padding-block:16px 10px}
+  .wahl{padding-block:6px 14px}
+  .modi button{min-height:84px}
+  .knoepfe{padding-block:4px 22px}
+}
+@media(max-height:520px){
+  #leiste{height:44px}#kopf{top:44px}
+  body[data-schirm] #tafel{width:clamp(330px,50vw,470px)}#unter{font-size:15px;margin-top:.3em}
+  .kugeln{padding-block:7px 3px;max-width:340px}.wahl{padding-block:3px 7px}select{height:38px}.lang button{height:35px}
+  .modi button{min-height:50px;padding-block:6px}.modi small{display:none}
+  .zeile{min-height:56px;padding-block:6px}.antworten button{min-height:44px}.antworten{padding-block:0 10px}
+  #zoom{grid-auto-flow:column}
+}
+@media(max-width:380px){.lang button{padding:0 9px}.modi b{font-size:18px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+/* Farbband hinter dem Namen, damit er auch beim Heranzoomen lesbar bleibt */
+body:not([data-schirm=start])::before,body[data-tief]::before{content:"";position:fixed;inset:0 0 auto;height:var(--band,170px);background:var(--grund);transition:background-color .45s;pointer-events:none}
+
+/* Themen als Registerreiter auf der Tafel */
+#tafel>.reiter{position:relative;display:flex;gap:4px;margin-top:-44px;padding-inline:0}
+.reiter button{flex:1 1 auto;height:44px;padding:0 10px;border:0;border-radius:9px 9px 0 0;background:color-mix(in srgb,var(--tafel) 72%,var(--grund));color:var(--schrift);font:820 16px/1 var(--breit);font-variation-settings:"wdth" 74,"wght" 760;white-space:nowrap;transition:font-variation-settings .35s cubic-bezier(.3,1.7,.45,1),background-color .45s}
+.reiter button[aria-selected=true]{background:var(--tafel);font-variation-settings:"wdth" 100,"wght" 820}
+.reiter button:focus-visible{outline-offset:-5px}
+body[data-schirm=start] #tafel{border-radius:0}
+
+/* Fahne am Mast */
+#fahne{position:absolute;left:0;top:0;padding-left:7px}
+#fahne::before{content:"";position:absolute;left:0;top:-5px;bottom:-4px;width:6px;border-radius:3px 3px 0 0;background:var(--tinte)}
+#fahne img{display:block;margin-top:3px;box-shadow:0 0 0 2px var(--tinte);transform-origin:0 50%;animation:hissen .45s cubic-bezier(.3,1.5,.5,1)}
+#fahne img.frei{box-shadow:none}
+@keyframes hissen{from{transform:scaleX(.25)}}
+#stand{display:flex;align-items:center;gap:12px}
+#wimpel{height:40px;margin-top:8px;box-shadow:0 0 0 1.5px var(--tinte)}
+.mini{height:1.35em;width:auto;margin-right:.5em;vertical-align:-.3em;box-shadow:0 0 0 1px color-mix(in srgb,var(--schrift) 60%,transparent)}
+.antworten.bilder button{display:grid;place-items:center;height:clamp(64px,11.5vh,104px);padding:9px}
+.bilder img{max-width:100%;max-height:100%;width:auto;height:100%;object-fit:contain;min-height:0;box-shadow:none}
+.bilder button.nein{opacity:.28}
+.bilder button.gut{outline:4px solid var(--schrift);outline-offset:0}
+.modi small{white-space:nowrap}
+.modi button{min-height:62px}
+@media(max-height:690px) and (orientation:portrait){.modi small{display:none}.modi button{min-height:52px;padding-block:8px}}
+@media(max-height:520px){#tafel>.reiter{margin-top:-34px}.reiter button{height:34px;font-size:14px}.modi button{min-height:44px}.antworten.bilder button{height:58px}}
+
+/* In ein Land hineinzoomen */
+#tueren button{position:fixed;transform:translate(-50%,-50%);display:flex;align-items:center;gap:6px;height:44px;padding:0 10px 0 14px;border:0;border-radius:6px;background:var(--tafel);color:var(--schrift);font-weight:600;white-space:nowrap}
+#tueren svg,#hoch svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+@media(hover:hover){#tueren button:hover{background:var(--schrift);color:var(--tafel)}}
+body:not([data-schirm=start]) #tueren{display:none}
+#hoch{display:none;align-items:center;gap:4px;height:44px;margin:0 auto 0 -8px;padding:0 10px 0 2px;border:0;border-radius:6px;background:none;font:850 19px/1 var(--breit);font-variation-settings:"wdth" 104,"wght" 850}
+body[data-schirm=start][data-tief] #marke{display:none}
+body[data-schirm=start][data-tief] #hoch{display:flex}
+optgroup{color:#111;background:#fff}
+
+/* Vier Reiter */
+.reiter.eng{gap:3px}.reiter.eng button{padding:0 4px;font-size:clamp(13.5px,3.9vw,16px);font-variation-settings:"wdth" 66,"wght" 760}
+.reiter.eng button[aria-selected=true]{font-variation-settings:"wdth" 84,"wght" 820}
+/* Schriftzeichen */
+#zeichen,.zchip,.zgross,.zklein{font-family:var(--zeichen),var(--text);font-weight:800;white-space:nowrap}
+#zeichen{flex:none;font-size:32px;line-height:1.1;margin-top:8px}
+#zeichen:not([hidden])+#unter{font-size:16px}
+.zchip{font-size:1.5em;line-height:1;margin-right:.4em;vertical-align:-.12em;opacity:1!important}
+.liste .zchip{font-size:1.15em}
+.zgross{font-size:clamp(26px,8vw,36px);line-height:1}
+.zklein{display:block;margin-top:4px;font-size:16px;opacity:.85}
+/* Länderauswahl */
+.kopfzeile{display:flex;align-items:center;justify-content:space-between;padding-block:6px!important}
+#tafel>.kacheln{display:grid;grid-template-columns:repeat(var(--n),1fr);padding:0}
+.kacheln button{position:relative;display:grid;align-content:end;gap:3px;min-height:clamp(96px,16vh,136px);padding:12px;border:0;text-align:left;overflow:hidden}
+.kacheln svg{position:absolute;right:2px;top:2px;height:56%;aspect-ratio:1;transition:transform .35s cubic-bezier(.3,1.7,.45,1)}
+.kacheln b{position:relative;font:820 clamp(17px,4.6vw,21px)/1 var(--breit);font-variation-settings:"wdth" 82,"wght" 820}
+.kacheln small{position:relative;font-size:13.5px;line-height:1.2;font-weight:600}
+.kacheln button:focus-visible{outline-offset:-5px}
+@media(hover:hover){.kacheln button:hover svg{transform:scale(1.12)}}
+@media(max-height:520px){.kacheln button{min-height:84px;padding:8px}}
+
+/* Lernen */
+.lernstart{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:54px;padding-block:8px;border:0;background:var(--schrift);color:var(--tafel);text-align:left}
+.lernstart b{font:820 22px/1 var(--breit);font-variation-settings:"wdth" 108,"wght" 820;transition:font-variation-settings .35s cubic-bezier(.3,1.7,.45,1)}
+.lernstart small{font-size:14.5px;font-weight:600;line-height:1.2;text-align:right}
+@media(hover:hover){.lernstart:hover b{font-variation-settings:"wdth" 145,"wght" 820}}
+.lernstart:focus-visible{outline-offset:-5px}
+.lernstart+.modi{border-top:0}
+.modi button{min-height:56px;padding-block:9px}
+.lernkarte p{font-size:16.5px}
+.extra{margin:0;padding-block:0 16px;font-size:15px;line-height:1.9}
+.paar{display:inline-flex;align-items:center;margin-left:.7em;font-weight:600;white-space:nowrap;line-height:1.5}
+.paar .mini{height:20px;margin-right:.4em}.paar .zchip{font-size:1.25em;margin-right:.3em}
+/* Viele Länder zur Auswahl */
+#tafel>.kacheln.viele{max-height:min(54vh,420px);overflow-y:auto;overscroll-behavior:contain}
+.kacheln.viele button{min-height:clamp(78px,11vh,104px);padding:9px}
+.kacheln.viele b{font-size:clamp(15px,4.1vw,18px);font-variation-settings:"wdth" 70,"wght" 800}
+@media(max-height:760px) and (orientation:portrait){.modi small{display:none}.modi button{min-height:46px}.lernstart{min-height:50px}}
+@media(max-height:520px){.lernstart{min-height:40px;padding-block:4px}.lernstart b{font-size:18px}.modi button{min-height:36px;padding-block:3px}.kugeln{padding-block:4px 2px}}
+
+/* Steckbrief beim Umschauen */
+#wimpel:not([hidden]){flex:none;height:auto;margin-top:12px;box-shadow:0 0 0 2px var(--tinte)}
+#wimpel.frei,.lernflagge.frei{box-shadow:none!important}
+#wimpel:not([hidden])~#unter{margin-top:10px;font-size:18px;line-height:1.4}
+.fakt{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:.7em}
+.fakt b{font-weight:700}
+.fakt i{min-width:5.4em;font-style:normal;font-weight:500}
+.lernflagge{flex:none;align-self:flex-start;margin-top:3px;height:34px;max-width:72px;box-shadow:0 0 0 1.5px color-mix(in srgb,var(--schrift) 70%,transparent)}
+@media(min-width:900px) and (min-height:521px){#wimpel:not([hidden])~#unter{font-size:20px}}
+@media(max-height:520px){#wimpel:not([hidden]){margin-top:4px}#wimpel:not([hidden])~#unter{margin-top:2px;font-size:15px}}
